@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task3-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task3
+  template:
+    metadata:
+      labels:
+        app: task3
+    spec:
+      containers:
+      - name: task3-container
+        image: pytorch/pytorch:2.2.2-cuda11.8-cudnn8-runtime
+        command: ["sleep", "infinity"]
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "4Gi"
+          limits:
+            cpu: "100m"
+            memory: "8Gi"
+        volumeMounts:
+        - name: task3-storage
+          mountPath: /data
+      volumes:
+      - name: task3-storage
+        persistentVolumeClaim:
+          claimName: cruzid-task3
